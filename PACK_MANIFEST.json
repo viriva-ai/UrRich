@@ -1,0 +1,22 @@
+{
+  "name": "Urrich production build pack",
+  "type": "application-monorepo-with-specifications",
+  "contains_application_code": true,
+  "completed_phases": [1, 2, 3, 4, 5, 6],
+  "next_phase": null,
+  "status": "ready_for_external_test_mode_activation",
+  "primary_instruction": "CLAUDE.md",
+  "start_prompt": "prompts/00_START.md",
+  "locked_stack": {
+    "backend": "Fastify + TypeScript + Drizzle + PostgreSQL",
+    "frontend": "Next.js App Router + TypeScript + Tailwind",
+    "payments": "Razorpay",
+    "currency": "INR / integer paise"
+  },
+  "local_ports": {
+    "frontend": 3000,
+    "backend": 4000,
+    "postgres": 5432
+  },
+  "production_target": "AWS; PostgreSQL portable via DATABASE_URL"
+}

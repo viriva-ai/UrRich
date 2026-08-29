@@ -1,0 +1,3 @@
+export const MIN_NEW_LISTING_PAISE = 50_000;
+export const MIN_RAISE_PAISE = 10_000;
+export const TAKE_NUMBER_ONE_GAP_PAISE = 50_000;

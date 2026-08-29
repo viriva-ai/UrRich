@@ -1,0 +1,17 @@
+.DS_Store
+*.log
+
+node_modules/
+dist/
+coverage/
+.next/
+out/
+
+.env
+.env.*
+!.env.example
+!.env.test.example
+deploy/aws/deploy.env
+
+.vercel/
+.turbo/

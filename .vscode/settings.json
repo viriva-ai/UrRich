@@ -1,0 +1,13 @@
+{
+  "yaml.customTags": [
+    "!Equals sequence",
+    "!GetAtt scalar",
+    "!GetAZs scalar",
+    "!If sequence",
+    "!Join sequence",
+    "!Not sequence",
+    "!Ref scalar",
+    "!Select sequence",
+    "!Sub scalar"
+  ]
+}

@@ -1,0 +1,14 @@
+.git
+.github
+.DS_Store
+**/.env
+**/.env.*
+!**/.env.example
+**/.next
+**/dist
+**/node_modules
+**/*.log
+**/*.tsbuildinfo
+coverage
+docker/postgres/data
+deploy/aws/deploy.env

@@ -1,0 +1,46 @@
+{
+  "name": "pay-to-rank-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "tsx --test test/env.test.ts test/metadata-fetcher.test.ts test/metadata-parser.test.ts test/money.test.ts test/normalization.test.ts test/razorpay.test.ts test/webhook-signature.test.ts",
+    "test:integration": "tsx --test test/listings.integration.test.ts && tsx --test test/metadata-preview.integration.test.ts && tsx --test test/payments.integration.test.ts && tsx --test test/hardening.integration.test.ts",
+    "test:watch": "tsx --test --watch",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:test:create": "tsx scripts/create-test-database.ts",
+    "simulate": "tsx scripts/simulate-payments.ts",
+    "simulate:e2e": "tsx scripts/simulate-e2e.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.3.0",
+    "@fastify/helmet": "^13.1.1",
+    "@fastify/rate-limit": "^11.2.0",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "0.45.2",
+    "fastify": "^5.6.1",
+    "fastify-raw-body": "^6.0.1",
+    "ipaddr.js": "2.2.0",
+    "parse5": "8.0.1",
+    "postgres": "^3.4.7",
+    "undici": "8.10.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.38.0",
+    "@types/node": "^24.9.1",
+    "eslint": "^9.38.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.2"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

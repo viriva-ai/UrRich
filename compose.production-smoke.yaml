@@ -1,0 +1,73 @@
+name: urrich-production-smoke
+
+x-backend-environment: &backend-environment
+  NODE_ENV: production
+  HOST: 0.0.0.0
+  PORT: 4000
+  DATABASE_URL: postgresql://payrank:smoke-only@postgres:5432/payrank
+  FRONTEND_ORIGIN: https://urrich.lol
+  TRUST_PROXY: 1
+  BLOCKED_HOSTS: ""
+  RAZORPAY_KEY_ID: rzp_test_smoke_only
+  RAZORPAY_KEY_SECRET: smoke-key-secret-not-for-real-payments
+  RAZORPAY_WEBHOOK_SECRET: smoke-webhook-secret-not-for-real-payments
+  ADMIN_SECRET: smoke-admin-secret-not-for-real-use-000000
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: payrank
+      POSTGRES_USER: payrank
+      POSTGRES_PASSWORD: smoke-only
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U payrank -d payrank"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    restart: no
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Backend/Dockerfile
+    command: ["node", "Backend/dist/db/migrate.js"]
+    environment: *backend-environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: no
+
+  backend:
+    build:
+      context: .
+      dockerfile: Backend/Dockerfile
+    environment: *backend-environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: no
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        DATA_SOURCE: mock
+        APP_NAME: Urrich
+        APP_DOMAIN: urrich.lol
+        COMPANY_LEGAL_NAME: Smoke Test Only
+        SUPPORT_EMAIL: support@urrich.lol
+    environment:
+      DATA_SOURCE: mock
+      APP_NAME: Urrich
+      APP_DOMAIN: urrich.lol
+      COMPANY_LEGAL_NAME: Smoke Test Only
+      SUPPORT_EMAIL: support@urrich.lol
+    restart: no
+
+networks:
+  default:
+    internal: true

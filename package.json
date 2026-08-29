@@ -1,0 +1,34 @@
+{
+  "name": "pay-to-rank",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "Backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build --workspaces --if-present",
+    "build:mock": "node scripts/build-mock.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "db:up": "docker compose up -d --wait postgres && npm run db:test:create --workspace Backend",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run db:migrate --workspace Backend",
+    "setup:local": "npm run db:up && npm run db:migrate",
+    "simulate:local": "npm run db:up && npm run simulate --workspace Backend",
+    "simulate:e2e": "npm run db:up && npm run simulate:e2e --workspace Backend",
+    "simulate:deployment": "node scripts/simulate-deployment.mjs",
+    "smoke:containers": "node scripts/smoke-containers.mjs",
+    "smoke:containers:up": "docker compose -f compose.production-smoke.yaml up --build --wait",
+    "smoke:containers:down": "docker compose -f compose.production-smoke.yaml down --remove-orphans",
+    "verify:local": "npm run typecheck && npm run lint && npm test && npm run simulate:e2e && npm run simulate:deployment && npm run smoke:containers",
+    "deploy:check": "bash deploy/aws/deploy.sh --local-check",
+    "deploy:aws": "bash deploy/aws/deploy.sh"
+  },
+  "engines": {
+    "node": ">=22.19.0",
+    "npm": ">=10.0.0"
+  }
+}
