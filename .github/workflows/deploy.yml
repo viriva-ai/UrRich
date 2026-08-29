@@ -1,0 +1,70 @@
+name: Deploy to AWS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-aws
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Create deploy.env from secrets
+        run: |
+          cat > deploy/aws/deploy.env << 'EOF'
+          AWS_PROFILE=
+          AWS_ACCESS_KEY_ID=${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY=${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_SESSION_TOKEN=
+          AWS_REGION=${{ secrets.AWS_REGION }}
+
+          DOMAIN=${{ secrets.DOMAIN }}
+          ENVIRONMENT_NAME=${{ secrets.ENVIRONMENT_NAME }}
+          APP_NAME=${{ secrets.APP_NAME }}
+          COMPANY_LEGAL_NAME=${{ secrets.COMPANY_LEGAL_NAME }}
+          SUPPORT_EMAIL=${{ secrets.SUPPORT_EMAIL }}
+
+          RAZORPAY_MODE=${{ secrets.RAZORPAY_MODE }}
+          RAZORPAY_KEY_ID=${{ secrets.RAZORPAY_KEY_ID }}
+          RAZORPAY_KEY_SECRET=${{ secrets.RAZORPAY_KEY_SECRET }}
+          RAZORPAY_WEBHOOK_SECRET=${{ secrets.RAZORPAY_WEBHOOK_SECRET }}
+          ADMIN_SECRET=${{ secrets.ADMIN_SECRET }}
+
+          DB_NAME=${{ secrets.DB_NAME }}
+          DB_MASTER_USERNAME=${{ secrets.DB_MASTER_USERNAME }}
+          DB_INSTANCE_CLASS=${{ secrets.DB_INSTANCE_CLASS }}
+          DB_ENGINE_VERSION=
+          DB_MULTI_AZ=${{ secrets.DB_MULTI_AZ }}
+          DB_DELETION_PROTECTION=${{ secrets.DB_DELETION_PROTECTION }}
+          DESIRED_COUNT=${{ secrets.DESIRED_COUNT }}
+          BLOCKED_HOSTS=
+
+          HOSTED_ZONE_ID=${{ secrets.HOSTED_ZONE_ID }}
+          IMAGE_TAG=
+          TARGET_PLATFORM=${{ secrets.TARGET_PLATFORM }}
+          SKIP_INSTALL=false
+          SKIP_LOCAL_CHECK=true
+          SKIP_BUILD=false
+          SKIP_MIGRATION=false
+          RUN_POST_DEPLOY_SMOKE=true
+          EOF
+          chmod 600 deploy/aws/deploy.env
+
+      - name: Deploy to AWS
+        run: npm run deploy:aws
+        env:
+          SKIP_LOCAL_CHECK: "true"
