@@ -34,9 +34,9 @@ jobs:
 
           DOMAIN=${{ secrets.DOMAIN }}
           ENVIRONMENT_NAME=${{ secrets.ENVIRONMENT_NAME }}
-          APP_NAME=${{ secrets.APP_NAME }}
-          COMPANY_LEGAL_NAME=${{ secrets.COMPANY_LEGAL_NAME }}
-          SUPPORT_EMAIL=${{ secrets.SUPPORT_EMAIL }}
+          APP_NAME="${{ secrets.APP_NAME }}"
+          COMPANY_LEGAL_NAME="${{ secrets.COMPANY_LEGAL_NAME }}"
+          SUPPORT_EMAIL="${{ secrets.SUPPORT_EMAIL }}"
 
           RAZORPAY_MODE=${{ secrets.RAZORPAY_MODE }}
           RAZORPAY_KEY_ID=${{ secrets.RAZORPAY_KEY_ID }}
