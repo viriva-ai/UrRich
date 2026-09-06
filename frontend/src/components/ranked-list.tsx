@@ -55,7 +55,7 @@ export function RankedList({ items, isMock, metric }: RankedListProps) {
                 <Link href={`/product/${item.slug}`}>{item.title}</Link>
                 <p>{item.tagline}</p>
                 <small>
-                  {item.displayTarget} · {formatCount(item.clickCount)} clicks
+                  {item.displayTarget} · {formatCount(item.clickCount)} visits
                 </small>
               </div>
             </div>

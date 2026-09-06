@@ -25,7 +25,8 @@
     "smoke:containers:down": "docker compose -f compose.production-smoke.yaml down --remove-orphans",
     "verify:local": "npm run typecheck && npm run lint && npm test && npm run simulate:e2e && npm run simulate:deployment && npm run smoke:containers",
     "deploy:check": "bash deploy/aws/deploy.sh --local-check",
-    "deploy:aws": "bash deploy/aws/deploy.sh"
+    "deploy:aws": "bash deploy/aws/deploy.sh",
+    "deploy:destroy": "bash deploy/aws/destroy.sh"
   },
   "engines": {
     "node": ">=22.19.0",
